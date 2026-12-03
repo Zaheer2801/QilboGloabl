@@ -60,7 +60,7 @@ section{padding-block:96px}
 .word{font-family:var(--display);font-weight:800;letter-spacing:-.012em;line-height:1;position:relative;display:inline-flex;align-items:baseline}
 .word .i{position:relative;display:inline-block}
 .word .dot{position:absolute;left:50%;transform:translateX(-50%);width:.2em;height:.2em;border-radius:50%;background:currentColor;top:-.04em}
-.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--blue)}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;color:var(--blue)}
 .brand .mark{width:30px;height:30px}
 .brand .word{font-size:27px;color:var(--ink)}
 
@@ -1562,16 +1562,6 @@ a{text-underline-offset:.18em;text-decoration-thickness:1px}
 
     gsap.to('.rings .rg',{attr:{r:'+=24'},duration:4,ease:'sine.inOut',yoyo:true,repeat:-1,stagger:.6});
     /* receipt replaced by phone chat */
-
-    ScrollTrigger.matchMedia({
-      '(min-width: 961px)':function(){
-        var rows=[].slice.call(document.querySelectorAll('#featList .feat-row')), slides=[].slice.call(document.querySelectorAll('#featPanel .slide')), n=rows.length, last=0;
-        function set(k){ if(k===last)return; rows[last].classList.remove('on');slides[last].classList.remove('on'); rows[k].classList.add('on');slides[k].classList.add('on'); last=k; }
-        var st=ScrollTrigger.create({trigger:'#featPin',start:'top top',end:'+='+(n-1)*55+'%',pin:true,scrub:.3,
-          onUpdate:function(s){set(Math.min(n-1,Math.round(s.progress*(n-1))))}});
-        return function(){st.kill();set(0)};
-      }
-    });
 
     // How it works: the line draws across, each step lands, then its little demo plays
     // Builds one step's reveal: card rises, dot pops, then its little demo plays
