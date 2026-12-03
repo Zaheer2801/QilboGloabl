@@ -44,8 +44,9 @@ section{padding-block:96px}
 .on-blue :focus-visible{outline-color:#fff}
 
 /* Buttons */
-.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:700;font-size:17px;padding:14px 24px;border-radius:999px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .15s ease,background .2s,border-color .2s,color .2s}
-.btn:hover{transform:translateY(-1px)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:700;font-size:17px;padding:14px 24px;border-radius:999px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .16s var(--ease-out),background-color .2s ease,border-color .2s ease,color .2s ease}
+@media (hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-1px)}}
+.btn:active{transform:scale(.97)}
 .btn-blue{background:var(--blue);color:#fff}
 .btn-blue:hover{background:var(--blue-deep)}
 .btn-line{background:transparent;color:var(--ink);border-color:var(--line)}
@@ -280,7 +281,7 @@ details p{color:var(--muted);padding-bottom:22px;max-width:65ch}
 .ob-intent .seg-lbl{display:block;font-size:13px;color:var(--on-blue-muted);font-weight:500;margin-bottom:8px}
 .ob-steps{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:4px;counter-reset:obs}
 .ob-steps li{display:flex;align-items:center;gap:12px;padding:8px 0;color:var(--on-blue-muted);font-size:15px;font-weight:500;transition:color .25s}
-.ob-steps li::before{counter-increment:obs;content:counter(obs);flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:14px;border:1.5px solid rgba(255,255,255,.4);transition:all .25s}
+.ob-steps li::before{counter-increment:obs;content:counter(obs);flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:14px;border:1.5px solid rgba(255,255,255,.4);transition:background-color .25s var(--ease-out),border-color .25s var(--ease-out),color .25s var(--ease-out)}
 .ob-steps li.on{color:#fff}
 .ob-steps li.on::before{background:#fff;color:var(--blue);border-color:#fff}
 .ob-steps li.done{color:#fff}
@@ -688,7 +689,7 @@ footer .brand .mark{width:26px;height:26px}
 .flow li{counter-increment:f;font-family:var(--display);font-weight:700;font-size:15px;padding:8px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;gap:8px}
 .flow li::before{content:counter(f);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px}
 .flow-note{text-align:center;color:var(--muted);margin-top:14px;font-size:15px}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.rv{opacity:1;transform:none}
 .rv.in{opacity:1;transform:none}
 .no-io .rv{opacity:1;transform:none}
 @media (max-width:760px){.kpis,.mcards{grid-template-columns:1fr}.mail-body{padding:16px}.mail-bar em{display:none}.flow li{font-size:13.5px;padding:7px 12px}}
@@ -851,7 +852,7 @@ i.ok{transition-delay:.15s;width:22px;height:22px;border-radius:50%;background:v
 .octo-peek{position:absolute;z-index:0;width:min(150px,40%);height:auto;left:50%;top:-74px;transform:translateX(-50%);animation:octo-peek 7s ease-in-out infinite;pointer-events:none}
 @keyframes octo-peek{0%,8%{transform:translate(-50%,40px);opacity:0}16%,70%{transform:translate(-50%,0);opacity:1}78%,100%{transform:translate(-50%,40px);opacity:0}}
 .charge .c-octo{width:96px;height:84px;object-fit:contain;display:block;margin:-6px 0 0 -6px}
-.buddy:hover{animation:bd-wiggle .7s ease-in-out}
+@media (hover:hover) and (pointer:fine){.buddy:hover{animation:bd-wiggle .7s ease-in-out}}
 .buddy-av{background:transparent!important}
 @keyframes bd-bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-.06em) rotate(5deg)}}
 @keyframes bd-wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}45%{transform:rotate(12deg)}70%{transform:rotate(-6deg)}}
@@ -932,6 +933,46 @@ i.ok{transition-delay:.15s;width:22px;height:22px;border-radius:50%;background:v
 .plan.hot .amount small,.plan.hot ul{color:var(--muted)}
 .plan.hot li::before{color:var(--blue-bright)}
 .plan.hot .btn-white{background:var(--blue);color:#fff}
+
+/* Small leaks: checks list + live feed with the octopus riding on top */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1)}
+.lk-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center}
+.lk-lead{color:var(--muted);font-size:17px;max-width:44ch;margin:18px 0 26px}
+.lk-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+.lk-list li{padding:12px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px;transition:color .3s var(--ease-out)}
+.lk-list b{font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:-.01em;color:var(--ink);transition:color .3s var(--ease-out)}
+.lk-list span{font-size:14px;line-height:1.45;color:var(--muted)}
+.lk-list.live li b{color:var(--faint)}
+.lk-list.live li.on b{color:var(--blue-bright)}
+.lk-stage{position:relative;border-radius:28px;padding:56px 0 0;background:radial-gradient(120% 80% at 100% 0%,#FFF1DE 0%,rgba(255,241,222,0) 55%),linear-gradient(160deg,#EEF3FF 0%,#DCE6FF 100%);overflow:hidden}
+.lk-feed-wrap{position:relative;width:min(440px,86%);margin:0 auto;height:452px;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.lk-feed{list-style:none;margin:0;padding:64px 0 0;display:flex;flex-direction:column;gap:16px;will-change:transform}
+.lk-card{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 1px 0 rgba(11,21,51,.04),0 10px 24px -14px rgba(11,21,51,.28);outline:6px solid rgba(255,255,255,.55);outline-offset:0}
+.lk-card img,.lk-ic{width:40px;height:40px;flex:none;border-radius:12px;background:#fff;border:1px solid var(--line);padding:6px;display:grid;place-items:center}
+.lk-card b{font-family:var(--display);font-weight:700;font-size:15px;display:block}
+.lk-card p{font-size:14px;line-height:1.45;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.lk-btns{display:flex;gap:8px;margin-top:10px}
+.lk-btns i{font-style:normal;font-family:var(--display);font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--line)}
+.lk-btns i:first-child{background:var(--blue);border-color:var(--blue);color:#fff}
+.lk-octo{position:absolute;top:2px;left:0;width:74px;height:auto;z-index:2;transform-origin:50% 100%;pointer-events:none}
+.lk-pause{position:absolute;right:16px;bottom:14px;font:600 12px var(--body);color:var(--muted);background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:32px}
+@media (max-width:960px){.lk-grid{grid-template-columns:1fr;gap:36px}.lk-feed-wrap{height:420px}}
+@media (max-width:560px){.lk-list{grid-template-columns:1fr}.lk-feed-wrap{width:calc(100% - 32px)}.lk-stage{border-radius:22px}}
+
+/* Browser surfaces in the brand */
+::selection{background:#CFDBFF;color:var(--ink)}
+input,textarea{caret-color:var(--blue-bright)}
+:focus-visible{outline:2.5px solid var(--blue-bright);outline-offset:3px;border-radius:6px}
+html{scrollbar-color:#B9C5E6 transparent;accent-color:var(--blue-bright)}
+a{text-underline-offset:.18em;text-decoration-thickness:1px}
+
+.proof-line{display:flex;align-items:center;justify-content:center;gap:22px;margin-bottom:34px}
+.proof-line img{width:92px;height:auto;flex:none}
+.proof-line p{display:flex;flex-direction:column;gap:8px;max-width:760px}
+.pl-src{font-size:15px;color:var(--muted)}
+.pl-big{font-family:var(--display);font-weight:700;font-size:clamp(21px,2.4vw,29px);line-height:1.3;letter-spacing:-.01em;color:var(--ink);text-wrap:pretty}
+.pl-big b{font-weight:900;color:var(--blue-bright);font-size:1.32em;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+@media (max-width:640px){.proof-line{flex-direction:column;align-items:flex-start;gap:10px}.proof-line img{width:72px}}
 </style>
 </head>
 <body>
@@ -991,9 +1032,8 @@ i.ok{transition-delay:.15s;width:22px;height:22px;border-radius:50%;background:v
     </svg>
     <div class="wrap hero-grid">
       <div class="hero-top">
-        <div class="eyebrow">For liquor stores, convenience stores and smoke shops</div>
         <h1><span class="nw">The brain&nbsp;<span class="buddy" title="Hi, I’m Qilbo"><img src="img/octo-wave.webp" alt="" width="320" height="268"></span></span> behind your store.</h1>
-        <p class="lead">Qilbo reads your sales and your distributor invoices every night, finds the money slipping through the cracks, and hands you a short list to approve in the morning.</p>
+        <p class="lead">For liquor stores, convenience stores and smoke shops. Qilbo reads your sales and your distributor invoices every night, finds the money slipping through the cracks, and hands you a short list to approve in the morning.</p>
         <div class="hero-ctas">
           <a class="btn btn-blue" href="https://discount-liquor.zshaik2801.workers.dev/start">Join the pilot</a>
           <a class="btn btn-line" href="#join" data-intent="demo">Book a demo</a>
@@ -1036,12 +1076,11 @@ i.ok{transition-delay:.15s;width:22px;height:22px;border-radius:50%;background:v
   </section>
 
   <section class="proof" aria-label="Real catches from our pilot store">
-    <div class="wrap proof-head"><span class="eyebrow">Built inside a working liquor store</span><p>Every check here started as a real mistake on a real shelf.</p></div>
-    <div class="wrap proof-stats">
-      <div class="ps-intro"><img src="img/octo-thinking.webp" alt="" width="320" height="306"><span>One Southern Glazer’s invoice at our pilot store, read by Qilbo on <b>Dec 2, 2026</b>:</span></div>
-      <div class="ps"><b>47</b><span>bottles checked against the price book</span></div>
-      <div class="ps"><b>14</b><span>were priced under the store’s 35% margin goal</span></div>
-      <div class="ps"><b>18</b><span>weren’t in the price book, so they wouldn’t scan</span></div>
+    <div class="wrap proof-head"><p>Every check here started as a real mistake on a real shelf.</p></div>
+    <div class="wrap proof-line">
+      <img src="img/octo-thinking.webp" alt="" width="320" height="306">
+      <p><span class="pl-src">One Southern Glazer’s invoice at our pilot store, read by Qilbo on Dec 2, 2026:</span>
+      <span class="pl-big"><b>47</b> bottles checked. <b>14</b> priced under the 35% margin goal. <b>18</b> missing from the price book, so they wouldn’t scan.</span></p>
     </div>
     <div class="marquee"><div class="m-track">
       <span><b>Don Julio Reposado</b> priced at 27% margin</span><span><b>Crown Royal 750ml</b> rang up at $0.00</span><span><b>Hennessy VS</b> rang $1.12 under plan</span><span><b>Jack Daniel's 200ml</b> priced like the 100ml</span><span><b>Svedka 1.75L</b> delivered, wouldn't scan</span><span><b>Prestige single</b> priced like a 6-pack</span><span><b>Jack 375ml</b> case deal missed</span><span><b>Modelo 24-pack</b> on two barcodes</span><span><b>Riva Vodka 375ml</b> not in price book</span><span><b>Cayman Jack 6-pack</b> at 11% margin</span>
@@ -1053,7 +1092,6 @@ i.ok{transition-delay:.15s;width:22px;height:22px;border-radius:50%;background:v
     <div class="wrap">
       <div class="see-grid">
       <div class="see-head">
-        <div class="eyebrow">See it</div>
         <h2>Watch one leak get fixed.</h2>
         <p class="lead">A real alert from our pilot store's report for Saturday, November 14: a Crown Royal rang up at $0.00. Here's how Qilbo takes it from found to fixed.</p>
         <div class="flow rv" role="tablist" aria-label="Follow one alert from found to verified">
@@ -1128,50 +1166,37 @@ i.ok{transition-delay:.15s;width:22px;height:22px;border-radius:50%;background:v
     </div>
   </section>
 
-  <section id="catches">
-    <div class="wrap">
-      <div class="feat-pin" id="featPin">
-        <div>
-          <div class="eyebrow">What Qilbo catches</div>
-          <h2 style="font-size:clamp(34px,4vw,52px);margin:12px 0 26px">Small leaks, every night.</h2>
-          <div class="feat-list" id="featList">
-            <div class="feat-row on"><span class="no">01</span><div><div class="t">Price mistakes</div><div class="d">Below cost, under your target, copied from another size, or a single priced like a pack.</div></div></div>
-            <div class="feat-row"><span class="no">02</span><div><div class="t">Invoice check</div><div class="d">Every line read, costs updated, increases and missing items flagged.</div></div></div>
-            <div class="feat-row"><span class="no">03</span><div><div class="t">Deals you missed</div><div class="d">What you paid compared with case and mix-and-match deals.</div></div></div>
-            <div class="feat-row"><span class="no">04</span><div><div class="t">Reorder with reasons</div><div class="d">Quantities from real sales pace, with a reason you can check.</div></div></div>
-            <div class="feat-row"><span class="no">05</span><div><div class="t">Break-pack profit</div><div class="d">Packs opened into singles counted right, extra profit shown.</div></div></div>
-            <div class="feat-row"><span class="no">06</span><div><div class="t">Customer requests</div><div class="d">Asked for nightly, remembered at the next order.</div></div></div>
-            <div class="feat-row"><span class="no">07</span><div><div class="t">UPCs and barcodes</div><div class="d">UPCs read from invoices, in-store codes made, labels printed.</div></div></div>
-            <div class="feat-row"><span class="no">08</span><div><div class="t">Morning brief</div><div class="d">One short list on Telegram or WhatsApp, ranked by dollars.</div></div></div>
-          </div>
-        </div>
-        <div class="feat-panel" id="featPanel">
-          <div class="slide on"><div class="big">01</div><h3>Price mistakes</h3><div class="card">Jack Daniel's 200ml rings <b>$4.99</b>, the same as the 100ml. Cost <b>$6.81</b>. Suggest <b>$8.99</b>.</div></div>
-          <div class="slide"><div class="big">02</div><h3>Invoice check</h3><div class="card">Southern Glazer's invoice · 59 cases read · <b>3 cost increases</b> · <b>1 item not in price book</b></div></div>
-          <div class="slide"><div class="big">03</div><h3>Deals you missed</h3><div class="card">Jack Daniel's 375ml paid <b>$11.04</b>. Case deal <b>$9.70</b>. On 24 bottles that's <b>$32.16</b>.</div></div>
-          <div class="slide"><div class="big">04</div><h3>Reorder with reasons</h3><div class="card">Modelo 12-pack: <b>2 cases</b>. About 4 days of stock left, next delivery in 6, none on order.</div></div>
-          <div class="slide"><div class="big">05</div><h3>Break-pack profit</h3><div class="card">Heineken 16oz: 6 four-packs at $9.99 = $59.94. As 24 singles at $2.79 = <b>$66.96</b>.</div></div>
-          <div class="slide"><div class="big">06</div><h3>Customer requests</h3><div class="card">"Mango hard seltzer, 12-pack" · asked <b>3 times</b> · 1-case minimum · suggested price <b>$21.99</b></div></div>
-          <div class="slide"><div class="big">07</div><h3>UPCs and barcodes</h3><div class="card">New in-store code <b>2 00000 00002 8</b> · Steel Reserve single · 1" × 2" label ready</div></div>
-          <div class="slide"><div class="big">08</div><h3>Morning brief</h3><div class="card">7:45 AM · <b>4 things today</b> · worth about <b>$140</b> this week</div></div>
-        </div>
-      </div>
-    </div>
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="eyebrow">What Qilbo catches</div>
+  <section id="catches" class="catches">
+    <div class="wrap lk-grid">
+      <div class="lk-copy">
         <h2 class="h2">Small leaks, every night.</h2>
-        <img class="sec-octo" src="img/octo-hello.webp" alt="" width="320" height="276" aria-hidden="true">
+        <p class="lk-lead">Eight checks run on your sales and invoices while the store is closed. Each one started as a real mistake at our pilot store.</p>
+        <ul class="lk-list" id="lkList">
+          <li data-k="0"><b>Price mistakes</b><span>Below cost, under your target, copied from another size.</span></li>
+          <li data-k="1"><b>Invoice check</b><span>Every line read, costs updated, missing items flagged.</span></li>
+          <li data-k="2"><b>Deals you missed</b><span>What you paid against case and mix-and-match deals.</span></li>
+          <li data-k="3"><b>Reorder with reasons</b><span>Quantities from real sales pace, with a reason you can check.</span></li>
+          <li data-k="4"><b>Break-pack profit</b><span>Packs sold as singles counted right, extra profit shown.</span></li>
+          <li data-k="5"><b>Customer requests</b><span>Asked for nightly, remembered at the next order.</span></li>
+          <li data-k="6"><b>UPCs and barcodes</b><span>UPCs read off invoices, in-store codes and labels made.</span></li>
+          <li data-k="7"><b>Morning brief</b><span>One short list on Telegram before you open, ranked by dollars.</span></li>
+        </ul>
       </div>
-      <div class="catch-grid">
-        <article class="catch"><span class="no">01</span><h3>Price mistakes</h3><p>Items below cost or under your target, prices copied from another size, singles priced like packs, the same product on two barcodes at two prices.</p><div class="ex">200ml priced the same as the 100ml</div></article>
-        <article class="catch"><span class="no">02</span><h3>Invoice check</h3><p>Snap or forward any invoice. Qilbo reads every line, updates your costs, and flags increases and items missing from your price book.</p><div class="ex">Cost up $0.17 since last delivery</div></article>
-        <article class="catch"><span class="no">03</span><h3>Deals you missed</h3><p>Compares what you paid with your distributor's case and mix-and-match deals, and puts the better buy on your next order.</p><div class="ex">Paid $11.04, deal tier $9.70</div></article>
-        <article class="catch"><span class="no">04</span><h3>Reorder with reasons</h3><p>Suggested quantities from real sales pace, open orders and delivery days, each with a reason you can check in five seconds.</p><div class="ex">2 cases: 4 days left, delivery in 6</div></article>
-        <article class="catch"><span class="no">05</span><h3>Break-pack profit</h3><p>Selling singles from 4-packs and cases? Qilbo keeps the counts straight, shows the extra profit, and tells you when loose cans stop moving.</p><div class="ex">+$7.02 a case sold as singles</div></article>
-        <article class="catch"><span class="no">06</span><h3>Customer requests</h3><p>Each night Qilbo asks what customers wanted that you don't carry, then brings it up when you order from that distributor next.</p><div class="ex">Asked 3 times this week</div></article>
-        <article class="catch"><span class="no">07</span><h3>UPCs and barcodes</h3><p>Reads UPCs straight off invoices, creates in-store codes for singles, and prints labels in the size you need.</p><div class="ex">2 00000 00001 1 · Schlitz single</div></article>
-        <article class="catch"><span class="no">08</span><h3>Morning brief</h3><p>One short list on Telegram or WhatsApp before you open, ranked by dollars. Ask follow-up questions in plain words.</p><div class="ex">"What does Svedka 1.75 cost me?"</div></article>
+      <div class="lk-stage" aria-label="What Qilbo did last night at the pilot store">
+        <div class="lk-feed-wrap">
+          <img class="lk-octo" id="lkOcto" src="img/octo-hello.webp" alt="" width="320" height="276" aria-hidden="true">
+          <ol class="lk-feed" id="lkFeed">
+            <li class="lk-card" data-k="0"><img src="img/ic-csv.png" alt="" width="40" height="40"><div><b>Price book</b><p>Jack Daniel's 200ml rings $4.99, the same as the 100ml. Suggest $8.99.</p></div></li>
+            <li class="lk-card" data-k="1"><img src="img/ic-gmail.png" alt="" width="40" height="40"><div><b>Gmail</b><p>Read Southern Glazer's invoice: 47 bottles checked, 18 not in your price book.</p></div></li>
+            <li class="lk-card" data-k="2"><img src="img/ic-pdf.png" alt="" width="40" height="40"><div><b>Invoice PDF</b><p>Jack Daniel's 375ml paid $11.04. The case deal was $9.70.</p></div></li>
+            <li class="lk-card" data-k="3"><img src="img/ic-gmail.png" alt="" width="40" height="40"><div><b>Sales report</b><p>Modelo 12-pack: order 2 cases. About 4 days left, delivery in 6.</p></div></li>
+            <li class="lk-card" data-k="4"><img src="img/ic-csv.png" alt="" width="40" height="40"><div><b>Price book</b><p>Heineken 16oz sold as singles makes $7.02 more a case.</p></div></li>
+            <li class="lk-card" data-k="5"><img src="img/ic-telegram.png" alt="" width="40" height="40"><div><b>Telegram</b><p>“Mango hard seltzer, 12-pack” asked for 3 times. Added to the next order.</p></div></li>
+            <li class="lk-card" data-k="6"><span class="lk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 6v12M7 6v12M9.5 6v12M13 6v12M15 6v12M18 6v12M20 6v12" stroke="#0B1533" stroke-width="1.6"/></svg></span><div><b>Labels</b><p>New in-store code 2 00000 00002 8 for the Steel Reserve single. Label ready.</p></div></li>
+            <li class="lk-card lk-ask" data-k="7"><img src="img/ic-telegram.png" alt="" width="40" height="40"><div><b>Telegram · 7:45 AM</b><p>4 things today, worth about $140 this week.</p><span class="lk-btns"><i>Approve all</i><i>See list</i></span></div></li>
+          </ol>
+        </div>
+        <button class="lk-pause" id="lkPause" type="button" aria-pressed="false">Pause</button>
       </div>
     </div>
   </section>
@@ -1179,7 +1204,6 @@ i.ok{transition-delay:.15s;width:22px;height:22px;border-radius:50%;background:v
   <section id="how" class="how-sec">
     <div class="wrap">
       <div class="sec-head">
-        <div class="eyebrow">How it works</div>
         <h2 class="h2">Set it up once. Check it with your coffee.</h2>
       </div>
       <div class="how" id="howFlow">
@@ -1228,7 +1252,6 @@ i.ok{transition-delay:.15s;width:22px;height:22px;border-radius:50%;background:v
   <section style="padding-top:0">
     <div class="wrap">
       <div class="sec-head">
-        <div class="eyebrow">Built for</div>
         <h2 class="h2">One brain, tuned to what you sell.</h2>
       </div>
       <div class="bf" id="bf">
@@ -1244,7 +1267,6 @@ i.ok{transition-delay:.15s;width:22px;height:22px;border-radius:50%;background:v
   <section id="charge" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head">
-        <div class="eyebrow">You’re in charge</div>
         <h2 class="h2">Qilbo suggests. You decide.</h2>
         <p class="lead">It does the reading and the math every night. Nothing in your store changes until you say so.</p>
       </div>
@@ -1264,7 +1286,6 @@ i.ok{transition-delay:.15s;width:22px;height:22px;border-radius:50%;background:v
         <div class="f-role">Founder · Liquor store owner, Eustis, Florida</div>
       </div>
       <div>
-        <div class="eyebrow">Why Qilbo exists</div>
         <p class="f-quote" style="margin-top:14px">"I didn't build Qilbo in an office. I built it behind my own counter, <em>because the numbers were too many to watch by hand.</em>"</p>
         <p class="f-body">One night I checked my price book: only 306 of 2,077 items had a cost on file. A Don Julio was ringing at a 27% margin. A Crown Royal rang up at $0.00. I'd paid full price on a case when the deal was sitting right there. Nobody was lazy. There was just no one checking every night. Now Qilbo does, and every check on this page started as a real mistake in my store.</p>
       </div>
@@ -1274,7 +1295,6 @@ i.ok{transition-delay:.15s;width:22px;height:22px;border-radius:50%;background:v
   <section id="security" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head">
-        <div class="eyebrow">Connections and security</div>
         <h2 class="h2">Connects to what you already use.</h2>
         <p class="lead">No new hardware and no new register. Qilbo plugs into the email, chat and files your store already runs on.</p>
       </div>
@@ -1306,7 +1326,6 @@ i.ok{transition-delay:.15s;width:22px;height:22px;border-radius:50%;background:v
           <div class="v-tags"><span>Read-only</span><span>Encrypted</span><span>Yours</span></div>
         </div>
         <div class="secure-body">
-          <div class="eyebrow" style="color:var(--on-blue-muted)">Security</div>
           <h3>Your data, locked down.</h3>
           <p class="secure-lead">Six promises we keep for every store.</p>
           <div class="promises"><div class="pm"><span class="pm-ic"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><div><b>Read-only</b><p>Qilbo never changes your register, never places orders and never moves money. It suggests; you decide.</p></div></div><div class="pm"><span class="pm-ic"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><div><b>Encrypted</b><p>Your data travels over HTTPS and is stored encrypted on Cloudflare's infrastructure.</p></div></div><div class="pm"><span class="pm-ic"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l2 2M15 8l2 2"/></svg></span><div><b>No passwords kept</b><p>Gmail connects through Google's own sign-in, so Qilbo never sees your password. Distributor passwords are never stored.</p></div></div><div class="pm"><span class="pm-ic"><svg viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg></span><div><b>Only what it needs</b><p>Qilbo only picks up emails from your POS report sender and your distributors. The rest of your inbox is left alone.</p></div></div><div class="pm"><span class="pm-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M6 16c.7-1.6 1.8-2.3 3-2.3s2.3.7 3 2.3M14 10h4M14 13h3"/></svg></span><div><b>Every store has its own ID</b><p>Each store's data is tied to its own store ID and kept separate from every other store.</p></div></div><div class="pm"><span class="pm-ic"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><path d="m4 4 16 16"/></svg></span><div><b>Not used to train AI</b><p>Invoices are read with a paid AI service whose terms don't allow training on your data. Export or delete everything any time.</p></div></div></div>
@@ -1318,7 +1337,6 @@ i.ok{transition-delay:.15s;width:22px;height:22px;border-radius:50%;background:v
   <section id="calc" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head">
-        <div class="eyebrow">Do the math</div>
         <h2 class="h2">What is one point of margin worth?</h2>
       </div>
       <div class="calc">
@@ -1342,7 +1360,6 @@ i.ok{transition-delay:.15s;width:22px;height:22px;border-radius:50%;background:v
   <section id="pricing" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head">
-        <div class="eyebrow">Pricing</div>
         <h2 class="h2">Simple, per store.</h2>
       </div>
       <div class="price-grid">
@@ -1367,7 +1384,6 @@ i.ok{transition-delay:.15s;width:22px;height:22px;border-radius:50%;background:v
   <section id="faq" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head">
-        <div class="eyebrow">Questions</div>
         <h2 class="h2">Before you ask.</h2>
       </div>
       <div class="faq">
@@ -1388,7 +1404,6 @@ i.ok{transition-delay:.15s;width:22px;height:22px;border-radius:50%;background:v
       <img class="join-peek" src="img/octo-peek.webp" alt="" width="360" height="215" aria-hidden="true">
       <div class="join on-blue">
         <div>
-          <div class="eyebrow">Get started</div>
           <h2>Start your free pilot.</h2>
           <p class="lead">Create your store account and answer a few setup questions: your POS, how your sales reports and invoices come in, and how you want your morning brief. About 5 minutes, free for 60 days, and Qilbo never changes your register.</p>
           <p style="margin-top:22px"><a class="btn btn-white" href="https://discount-liquor.zshaik2801.workers.dev/start">Create your store account &rarr;</a></p>
@@ -1865,6 +1880,35 @@ i.ok{transition-delay:.15s;width:22px;height:22px;border-radius:50%;background:v
       })
       .catch(function(){ obNext.disabled=false; obShow(obLast); obErr.textContent='Couldn’t reach Qilbo. Check your connection and try again, or text us.'; });
   });
+})();
+</script>
+<script>
+/* Small leaks feed: the stack moves up one card, the octopus hops to its new spot on the top card, and that check lights up in the list. */
+(function(){
+  var feed=document.getElementById('lkFeed'),octo=document.getElementById('lkOcto'),list=document.getElementById('lkList'),btn=document.getElementById('lkPause');
+  if(!feed||!octo||!feed.animate)return;
+  var wrap=feed.parentNode,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var spots=[.62,.16,.44,.7,.28],si=0,x=0,busy=false,timer=null,visible=false,paused=false;
+  var rows=list.querySelectorAll('li');
+  function px(f){return Math.round((wrap.clientWidth-octo.offsetWidth)*f)}
+  function mark(){var k=feed.firstElementChild.getAttribute('data-k');for(var i=0;i<rows.length;i++)rows[i].classList.toggle('on',rows[i].getAttribute('data-k')===k);
+    octo.src=feed.firstElementChild.classList.contains('lk-ask')?'img/octo-yay.webp':'img/octo-hello.webp'}
+  x=px(spots[0]);octo.style.transform='translateX('+x+'px)';
+  if(reduce){btn.hidden=true;return}
+  list.classList.add('live');mark();
+  function hop(){si=(si+1)%spots.length;var nx=px(spots[si]),mid=(x+nx)/2,tilt=nx>x?7:-7;
+    octo.animate([{transform:'translate('+x+'px,0)'},{offset:.45,transform:'translate('+mid+'px,-30px) rotate('+tilt+'deg)'},{offset:.82,transform:'translate('+nx+'px,0) scale(1.07,.9)'},{transform:'translate('+nx+'px,0)'}],{duration:620,easing:'cubic-bezier(.77,0,.175,1)',fill:'forwards'});x=nx}
+  function tick(){if(busy)return;busy=true;var first=feed.firstElementChild,d=first.offsetHeight+16;
+    var a=feed.animate([{transform:'translateY(0)'},{transform:'translateY('+(-d)+'px)'}],{duration:640,easing:'cubic-bezier(.77,0,.175,1)'});
+    var f=first.animate([{opacity:1},{opacity:0}],{duration:320,easing:'cubic-bezier(.23,1,.32,1)',fill:'forwards'});
+    hop();
+    a.onfinish=function(){feed.appendChild(first);f.cancel();mark();busy=false}}
+  function run(){stop();if(visible&&!paused&&!document.hidden)timer=setInterval(tick,3200)}
+  function stop(){if(timer){clearInterval(timer);timer=null}}
+  btn.addEventListener('click',function(){paused=!paused;btn.textContent=paused?'Play':'Pause';btn.setAttribute('aria-pressed',paused);run()});
+  document.addEventListener('visibilitychange',run);
+  new IntersectionObserver(function(e){visible=e[0].isIntersecting;run()},{threshold:.3}).observe(wrap);
+  addEventListener('resize',function(){x=px(spots[si]);octo.getAnimations().forEach(function(a){a.cancel()});octo.style.transform='translateX('+x+'px)'});
 })();
 </script>
 </body>
