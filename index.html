@@ -690,10 +690,12 @@ footer .brand .mark{width:26px;height:26px}
 .flow li::before{content:counter(f);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px}
 .flow-note{text-align:center;color:var(--muted);margin-top:14px;font-size:15px}
 .rv{opacity:1;transform:none}
+.see .rv{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out)}
+.see .rv.in,.no-io .see .rv{opacity:1;transform:none}
 .rv.in{opacity:1;transform:none}
 .no-io .rv{opacity:1;transform:none}
 @media (max-width:760px){.kpis,.mcards{grid-template-columns:1fr}.mail-body{padding:16px}.mail-bar em{display:none}.flow li{font-size:13.5px;padding:7px 12px}}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.rv,.see .rv{opacity:1;transform:none;transition:none}}
 
 /* Quieter cards: fewer blue blocks */
 .f-card{background:var(--blue-soft);color:var(--ink)}
