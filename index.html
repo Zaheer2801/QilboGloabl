@@ -890,6 +890,48 @@ i.ok{transition-delay:.15s;width:22px;height:22px;border-radius:50%;background:v
 @media (max-width:600px){.join-peek{right:24px;width:96px;top:-54px}}
 @media (prefers-reduced-motion:reduce){.sec-octo,.join-peek{animation:none}}
 @media (max-width:960px){.hero .phone-wrap{margin-top:64px}}
+
+/* ---- intro: Qilbo the octopus peeks up, says hi, then the name lands ---- */
+.intro{background:radial-gradient(900px 560px at 85% -10%,#FFE9C7 0%,rgba(255,233,199,0) 60%),radial-gradient(800px 560px at -10% 15%,#DCE6FF 0%,rgba(220,230,255,0) 62%),linear-gradient(180deg,#F4F7FF,#fff);color:var(--ink)}
+.intro .word{color:var(--ink)}
+.intro .tagline{color:var(--muted)}
+.intro .skip,.intro .snd{border-color:var(--line);color:var(--muted);background:#fff}
+.intro .tap{color:var(--muted)}
+.intro .snd:focus-visible,.intro .skip:focus-visible{outline-color:var(--blue-bright)}
+.o-stage{position:relative;width:clamp(150px,24vw,210px);aspect-ratio:1/0.84;overflow:visible}
+.o-stage img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:auto}
+.o-peek{width:100%;clip-path:inset(0 0 0 0);opacity:0}
+.o-wave{width:96%;opacity:0}
+.o-halo{position:absolute;left:50%;top:52%;width:70%;aspect-ratio:1;border-radius:50%;border:3px solid #6E93FF;transform:translate(-50%,-50%) scale(.6);opacity:0}
+.intro.play .o-peek{animation:o-up .7s cubic-bezier(.2,.9,.25,1.2) .15s forwards,o-look 1.2s ease-in-out .5s,o-gone .2s ease 1.3s forwards}
+.intro.play .o-wave{animation:o-pop .5s cubic-bezier(.34,1.56,.64,1) 1.35s forwards,o-hi .9s ease-in-out 1.85s}
+.intro.play .o-halo{animation:o-ring 1s ease-out 1.4s forwards}
+@keyframes o-up{0%{opacity:1;transform:translate(-50%,70%)}100%{opacity:1;transform:translate(-50%,0)}}
+@keyframes o-look{0%,100%{transform:translate(-50%,0) rotate(0)}30%{transform:translate(-50%,0) rotate(-7deg)}65%{transform:translate(-50%,0) rotate(7deg)}}
+@keyframes o-gone{to{opacity:0;transform:translate(-50%,10%)}}
+@keyframes o-pop{0%{opacity:0;transform:translateX(-50%) scale(.55)}100%{opacity:1;transform:translateX(-50%) scale(1)}}
+@keyframes o-hi{0%,100%{transform:translateX(-50%) rotate(0)}25%{transform:translateX(-50%) rotate(-9deg)}55%{transform:translateX(-50%) rotate(8deg)}80%{transform:translateX(-50%) rotate(-4deg)}}
+@keyframes o-ring{0%{opacity:.9;transform:translate(-50%,-50%) scale(.6)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.9)}}
+/* ---- lighter Security and Pricing blocks ---- */
+.secure{background:linear-gradient(160deg,#EEF3FF 0%,#F8FAFF 55%,#FFF6EA 100%)!important;color:var(--ink)!important;border:1px solid var(--line)}
+.secure h3,.secure .pm b,.secure .pm strong{color:var(--ink)!important}
+.secure .secure-lead,.secure p,.secure .pm span,.secure .pm div{color:var(--muted)}
+.secure .eyebrow{color:var(--blue-bright)!important}
+.secure .v-rings i{border-color:rgba(23,69,201,.18)}
+.secure .v-shield{filter:drop-shadow(0 20px 40px rgba(11,46,143,.25))}
+.secure .v-shield>path{fill:var(--blue-bright)}
+.secure .v-lock rect,.secure .v-lock path{stroke:#fff}.secure .v-lock circle{fill:#fff}
+.secure .v-tags span{background:#fff;border-color:var(--line);color:var(--ink)}
+.secure .pm{border-top-color:var(--line)}
+.secure .pm p{color:var(--muted)}
+.secure .pm-ic{background:#fff!important;border:1px solid var(--line);color:var(--blue-bright)!important}
+.secure .pm-ic svg{stroke:var(--blue-bright)!important}
+/* the pilot plan: a light card with a blue edge instead of a solid block */
+.plan.hot{background:linear-gradient(160deg,#EEF3FF,#FFFFFF 70%);color:var(--ink);border:2px solid var(--blue-bright);box-shadow:0 24px 50px -30px rgba(23,69,201,.45)}
+.plan.hot .pill{background:var(--blue-bright);color:#fff}
+.plan.hot .amount small,.plan.hot ul{color:var(--muted)}
+.plan.hot li::before{color:var(--blue-bright)}
+.plan.hot .btn-white{background:var(--blue);color:#fff}
 </style>
 </head>
 <body>
@@ -905,12 +947,11 @@ i.ok{transition-delay:.15s;width:22px;height:22px;border-radius:50%;background:v
 
 <div class="intro" id="intro" aria-hidden="true">
   <div class="intro-inner">
-    <svg class="mark" viewBox="0 0 100 100">
-      <path class="ring" pathLength="1" d="M 53.58 79.48 A 31 31 0 1 1 74.70 54.31" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
-      <path class="check" pathLength="1" d="M 36 52 L 50 66 L 88 26" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle class="halo" cx="88" cy="26" r="7" fill="none" stroke="#fff" stroke-width="2"/>
-      <circle class="spark" cx="88" cy="26" r="7" fill="#fff"/>
-    </svg>
+    <div class="o-stage" aria-hidden="true">
+      <span class="o-halo"></span>
+      <img class="o-peek" src="img/octo-peek.webp" alt="" width="360" height="215">
+      <img class="o-wave" src="img/octo-wave.webp" alt="" width="320" height="268">
+    </div>
     <div class="word"><span class="ch">Q</span><span class="ch i">ı<span class="dot"></span></span><span class="ch">l</span><span class="ch">b</span><span class="ch">o</span></div>
     <div class="tagline">The brain behind your store.</div>
   </div>
