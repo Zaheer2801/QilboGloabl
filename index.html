@@ -1955,12 +1955,12 @@ a{text-underline-offset:.18em;text-decoration-thickness:1px}
     add('me',q);msgs.push({role:'user',text:q});
     if(READY[q]){var tr=add('bot typing','');tr.innerHTML='<i></i><i></i><i></i>';setTimeout(function(){tr.remove();add('bot',READY[q]);msgs.push({role:'bot',text:READY[q]});busy=false;go.disabled=false;inp.focus()},550);return}
     var t=add('bot typing','');t.innerHTML='<i></i><i></i><i></i>';t.setAttribute('aria-label','Qilbo is typing');
-    var ctl=window.AbortController?new AbortController():null,timer=setTimeout(function(){ctl&&ctl.abort()},20000);
+    var ctl=window.AbortController?new AbortController():null,timer=setTimeout(function(){ctl&&ctl.abort()},45000),slow=setTimeout(function(){t.textContent='Still working on it…'},7000);
     fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:msgs.slice(-8)}),signal:ctl&&ctl.signal})
       .then(function(r){return r.json().catch(function(){return {ok:false}})})
       .then(function(j){t.remove();if(j&&j.ok){add('bot',j.answer);msgs.push({role:'bot',text:j.answer})}else{add('bot err',(j&&j.error)||'I couldn’t answer that just now. Try again, or book a demo.');msgs.pop()}})
       .catch(function(){t.remove();add('bot err','I couldn’t reach Qilbo. Check your connection and try again.');msgs.pop()})
-      .then(function(){clearTimeout(timer);busy=false;go.disabled=false;inp.focus()});
+      .then(function(){clearTimeout(timer);clearTimeout(slow);busy=false;go.disabled=false;inp.focus()});
   }
   form.addEventListener('submit',function(e){e.preventDefault();ask(inp.value)});
   [].forEach.call(sug.querySelectorAll('button'),function(b){b.addEventListener('click',function(){ask(b.textContent)})});
