@@ -975,6 +975,41 @@ a{text-underline-offset:.18em;text-decoration-thickness:1px}
 .pl-big{font-family:var(--display);font-weight:700;font-size:clamp(21px,2.4vw,29px);line-height:1.3;letter-spacing:-.01em;color:var(--ink);text-wrap:pretty}
 .pl-big b{font-weight:900;color:var(--blue-bright);font-size:1.32em;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 @media (max-width:640px){.proof-line{flex-direction:column;align-items:flex-start;gap:10px}.proof-line img{width:72px}}
+
+/* Ask Qilbo: floating Q&A bot */
+.ask-fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:70;display:flex;align-items:center;gap:8px;padding:6px 18px 6px 6px;border-radius:999px;border:0;background:var(--blue);color:#fff;font:700 16px var(--display);cursor:pointer;box-shadow:0 12px 28px -10px rgba(11,46,143,.55);transition:transform .16s var(--ease-out),background-color .2s ease}
+.ask-fab img{width:44px;height:44px;border-radius:50%;background:#fff;padding:3px;object-fit:contain}
+.ask-fab:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.ask-fab:hover{background:var(--blue-deep)}}
+.ask-fab[aria-expanded="true"]{opacity:0;pointer-events:none}
+.ask{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:71;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100dvh - 100px));display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 70px -20px rgba(11,21,51,.4);overflow:hidden;transform-origin:100% 100%;opacity:0;transform:scale(.96) translateY(8px);pointer-events:none;transition:opacity .2s var(--ease-out),transform .24s var(--ease-out);visibility:hidden}
+.ask.open{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+.ask-head{display:flex;align-items:center;gap:10px;padding:14px 14px 12px 16px;border-bottom:1px solid var(--line)}
+.ask-head img{width:40px;height:40px;object-fit:contain}
+.ask-head b{font:800 17px var(--display);display:block;line-height:1.1}
+.ask-head small{font-size:12.5px;color:var(--ok)}
+.ask-x{margin-left:auto;width:40px;height:40px;border-radius:50%;border:0;background:var(--surface);color:var(--ink);font-size:20px;cursor:pointer}
+.ask-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.am{max-width:86%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.45;white-space:pre-wrap;animation:am-in .22s var(--ease-out)}
+.am.bot{background:var(--surface);border-bottom-left-radius:6px;align-self:flex-start}
+.am.me{background:var(--blue);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.am.err{background:#FFF4F4;color:#8A1C1C}
+.am.typing{color:var(--faint)}
+.am.typing i{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:currentColor;animation:am-dot 1s infinite ease-in-out}
+.am.typing i:nth-child(2){animation-delay:.15s}.am.typing i:nth-child(3){animation-delay:.3s}
+@keyframes am-in{from{opacity:0;transform:translateY(6px)}}
+@keyframes am-dot{0%,80%,100%{opacity:.3}40%{opacity:1}}
+.ask-sug[hidden]{display:none}
+.ask-sug{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 10px}
+.ask-sug button{font:600 13.5px var(--body);color:var(--blue);background:#fff;border:1px solid var(--blue-line);border-radius:999px;padding:8px 12px;cursor:pointer;min-height:36px}
+@media (hover:hover) and (pointer:fine){.ask-sug button:hover{background:var(--blue-soft)}}
+.ask-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.ask-form input{flex:1;min-width:0;font:16px var(--body);padding:11px 14px;border:1px solid var(--line);border-radius:999px;outline:none}
+.ask-form input:focus{border-color:var(--blue-bright)}
+.ask-form button{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--blue);color:#fff;cursor:pointer;display:grid;place-items:center}
+.ask-form button:disabled{opacity:.45;cursor:default}
+.ask-foot{font-size:11.5px;color:var(--faint);text-align:center;padding:0 12px 10px}
+@media (prefers-reduced-motion:reduce){.ask,.am{transition:opacity .15s;animation:none;transform:none}.ask.open{transform:none}}
 </style>
 </head>
 <body>
@@ -1888,6 +1923,41 @@ a{text-underline-offset:.18em;text-decoration-thickness:1px}
   document.addEventListener('visibilitychange',run);
   new IntersectionObserver(function(e){visible=e[0].isIntersecting;run()},{threshold:.3}).observe(wrap);
   addEventListener('resize',function(){x=px(spots[si]);octo.getAnimations().forEach(function(a){a.cancel()});octo.style.transform='translateX('+x+'px)'});
+})();
+</script>
+<button class="ask-fab" id="askFab" type="button" aria-expanded="false" aria-controls="askBox"><img src="img/octo-avatar.webp" alt="" width="44" height="44">Ask Qilbo</button>
+<div class="ask" id="askBox" role="dialog" aria-label="Ask Qilbo" aria-modal="false">
+  <div class="ask-head"><img src="img/octo-hello.webp" alt="" width="40" height="40"><div><b>Ask Qilbo</b><small>Answers about Qilbo, right now</small></div><button class="ask-x" id="askX" type="button" aria-label="Close">×</button></div>
+  <div class="ask-log" id="askLog" aria-live="polite"><div class="am bot">Hi, I’m Qilbo. Ask me anything about how Qilbo works for your store: setup, pricing, your POS, or your data.</div></div>
+  <div class="ask-sug" id="askSug"><button type="button">Does it work with my POS?</button><button type="button">How much does it cost?</button><button type="button">Can it change my prices?</button><button type="button">How long is setup?</button></div>
+  <form class="ask-form" id="askForm"><input id="askIn" type="text" maxlength="500" autocomplete="off" placeholder="Type your question" aria-label="Your question"><button type="submit" id="askGo" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z" fill="currentColor"/></svg></button></form>
+  <p class="ask-foot">AI answers can be wrong. For anything important, book a demo.</p>
+</div>
+<script>
+/* Ask Qilbo: sends the chat to the Qilbo worker, which answers only from Qilbo's own facts. */
+(function(){
+  var API='https://discount-liquor.zshaik2801.workers.dev/api/public/ask';
+  var fab=document.getElementById('askFab'),box=document.getElementById('askBox'),x=document.getElementById('askX'),log=document.getElementById('askLog'),
+      form=document.getElementById('askForm'),inp=document.getElementById('askIn'),go=document.getElementById('askGo'),sug=document.getElementById('askSug');
+  var msgs=[],busy=false;
+  function open(){box.classList.add('open');fab.setAttribute('aria-expanded','true');setTimeout(function(){inp.focus()},60)}
+  function close(){box.classList.remove('open');fab.setAttribute('aria-expanded','false');fab.focus()}
+  fab.addEventListener('click',open);x.addEventListener('click',close);
+  box.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  function add(cls,text){var d=document.createElement('div');d.className='am '+cls;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+  function ask(q){
+    q=(q||'').trim();if(!q||busy)return;busy=true;go.disabled=true;sug.hidden=true;inp.value='';
+    add('me',q);msgs.push({role:'user',text:q});
+    var t=add('bot typing','');t.innerHTML='<i></i><i></i><i></i>';t.setAttribute('aria-label','Qilbo is typing');
+    var ctl=window.AbortController?new AbortController():null,timer=setTimeout(function(){ctl&&ctl.abort()},20000);
+    fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:msgs.slice(-8)}),signal:ctl&&ctl.signal})
+      .then(function(r){return r.json().catch(function(){return {ok:false}})})
+      .then(function(j){t.remove();if(j&&j.ok){add('bot',j.answer);msgs.push({role:'bot',text:j.answer})}else{add('bot err',(j&&j.error)||'I couldn’t answer that just now. Try again, or book a demo.');msgs.pop()}})
+      .catch(function(){t.remove();add('bot err','I couldn’t reach Qilbo. Check your connection and try again.');msgs.pop()})
+      .then(function(){clearTimeout(timer);busy=false;go.disabled=false;inp.focus()});
+  }
+  form.addEventListener('submit',function(e){e.preventDefault();ask(inp.value)});
+  [].forEach.call(sug.querySelectorAll('button'),function(b){b.addEventListener('click',function(){ask(b.textContent)})});
 })();
 </script>
 </body>
