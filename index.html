@@ -1940,6 +1940,11 @@ a{text-underline-offset:.18em;text-decoration-thickness:1px}
   var fab=document.getElementById('askFab'),box=document.getElementById('askBox'),x=document.getElementById('askX'),log=document.getElementById('askLog'),
       form=document.getElementById('askForm'),inp=document.getElementById('askIn'),go=document.getElementById('askGo'),sug=document.getElementById('askSug');
   var msgs=[],busy=false;
+  // The suggested questions have ready answers (instant, and they don't use up the AI).
+  var READY={'Does it work with my POS?':'Yes. Qilbo works next to the register you already have. It starts with NRS daily reports, and most other registers can export sales and a price book as a CSV file, which Qilbo reads. Book a demo and we\u2019ll check yours.',
+    'How much does it cost?':'The founding pilot is free for 60 days, no card needed. After that it\u2019s $99 per store a month. And if Qilbo doesn\u2019t find more than it costs in a month, that month is free.',
+    'Can it change my prices?':'Never. Qilbo is read-only: it never changes your register, never places orders and never moves money. It suggests a fix with the reason, and you tap Approve or Skip.',
+    'How long is setup?':'Signing up takes about 5 minutes. Connecting your reports and invoices takes about an hour with us, and your first morning brief comes the next day.'};
   function open(){box.classList.add('open');fab.setAttribute('aria-expanded','true');setTimeout(function(){inp.focus()},60)}
   function close(){box.classList.remove('open');fab.setAttribute('aria-expanded','false');fab.focus()}
   fab.addEventListener('click',open);x.addEventListener('click',close);
@@ -1948,6 +1953,7 @@ a{text-underline-offset:.18em;text-decoration-thickness:1px}
   function ask(q){
     q=(q||'').trim();if(!q||busy)return;busy=true;go.disabled=true;sug.hidden=true;inp.value='';
     add('me',q);msgs.push({role:'user',text:q});
+    if(READY[q]){var tr=add('bot typing','');tr.innerHTML='<i></i><i></i><i></i>';setTimeout(function(){tr.remove();add('bot',READY[q]);msgs.push({role:'bot',text:READY[q]});busy=false;go.disabled=false;inp.focus()},550);return}
     var t=add('bot typing','');t.innerHTML='<i></i><i></i><i></i>';t.setAttribute('aria-label','Qilbo is typing');
     var ctl=window.AbortController?new AbortController():null,timer=setTimeout(function(){ctl&&ctl.abort()},20000);
     fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:msgs.slice(-8)}),signal:ctl&&ctl.signal})
