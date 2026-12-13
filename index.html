@@ -237,7 +237,7 @@ section{padding-block:96px}
 .store li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--blue);margin-top:9px}
 
 /* Pricing */
-.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media (max-width:900px){.price-grid{grid-template-columns:1fr}}
 .plan{border-radius:24px;padding:32px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:14px;min-width:0}
 .plan.hot{background:var(--blue);color:#fff;border-color:var(--blue)}
 .plan .pill{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);background:#fff;padding:4px 11px;border-radius:999px}
@@ -877,9 +877,9 @@ i.ok{transition-delay:.15s;width:22px;height:22px;border-radius:50%;background:v
       <a href="#faq">FAQ</a>
     </nav>
     <div class="nav-cta">
-      <a class="nav-signin" href="https://discount-liquor.zshaik2801.workers.dev/start/login">Sign in</a>
+      <a class="nav-signin" href="https://app.qilbo.com/start/login">Sign in</a>
       <a class="btn btn-line" href="#join" data-intent="demo">Book a demo</a>
-      <a class="btn btn-blue" href="https://discount-liquor.zshaik2801.workers.dev/start">Join the pilot</a>
+      <a class="btn btn-blue" href="https://app.qilbo.com/start">Join the pilot</a>
     </div>
   </div>
 </header>
@@ -897,7 +897,7 @@ i.ok{transition-delay:.15s;width:22px;height:22px;border-radius:50%;background:v
         <h1>The brain behind your store.</h1>
         <p class="lead">Qilbo reads your sales and your distributor invoices every night, finds the money slipping through the cracks, and hands you a short list to approve in the morning.</p>
         <div class="hero-ctas">
-          <a class="btn btn-white" href="https://discount-liquor.zshaik2801.workers.dev/start">Join the pilot</a>
+          <a class="btn btn-white" href="https://app.qilbo.com/start">Join the pilot</a>
           <a class="btn btn-white-line" href="#join" data-intent="demo">Book a demo</a>
         </div>
         <p class="hero-note">Works alongside the register you already have. No new POS, no double entry.</p>
@@ -1236,18 +1236,24 @@ i.ok{transition-delay:.15s;width:22px;height:22px;border-radius:50%;background:v
         <h2 class="h2">Simple, per store.</h2>
       </div>
       <div class="price-grid">
+        <div class="plan">
+          <h3>Basic</h3>
+          <div class="amount">$29.99 <small>per store / month</small></div>
+          <ul><li>Daily sales and inventory</li><li>Shelf counts from your phone</li><li>Morning brief on Telegram</li><li>Price-below-cost alerts</li></ul>
+          <a class="btn btn-line" href="https://app.qilbo.com/start?plan=basic">Start Basic</a>
+        </div>
         <div class="plan hot">
-          <span class="pill">Founding pilot</span>
-          <h3>Free for 60 days</h3>
-          <div class="amount">$0 <small>for 60 days</small></div>
-          <ul><li>We set up your store with you</li><li>Every feature on this page</li><li>Direct line to the founder</li><li>Limited spots</li></ul>
-          <a class="btn btn-white" href="https://discount-liquor.zshaik2801.workers.dev/start">Join the pilot</a>
+          <span class="pill">Most stores</span>
+          <h3>Plus</h3>
+          <div class="amount">$59.99 <small>per store / month</small></div>
+          <ul><li>Everything in Basic</li><li>Invoice reading: photo, email or upload</li><li>Cost tracking and missing-invoice alerts</li><li>Pack splits and employee logins</li><li><b>60 days free</b></li></ul>
+          <a class="btn btn-white" href="https://app.qilbo.com/start?plan=plus">Start free trial</a>
         </div>
         <div class="plan">
-          <h3>Qilbo</h3>
+          <h3>Pro</h3>
           <div class="amount">$99 <small>per store / month</small></div>
-          <ul><li>Nightly checks and morning brief</li><li>Invoice reading and cost tracking</li><li>Reorder, deals and customer requests</li><li>Barcode and label tools</li></ul>
-          <a class="btn btn-line" href="#join" data-intent="demo">Book a demo</a>
+          <ul><li>Everything in Plus</li><li>Deals you missed</li><li>Reorder suggestions and customer requests</li><li>Barcode and label tools, priority support</li><li><b>60 days free</b></li></ul>
+          <a class="btn btn-line" href="https://app.qilbo.com/start?plan=pro">Start free trial</a>
         </div>
       </div>
       <p class="promise"><b>Our promise:</b> if Qilbo doesn't find more than it costs in a month, that month is free.</p>
@@ -1279,7 +1285,7 @@ i.ok{transition-delay:.15s;width:22px;height:22px;border-radius:50%;background:v
           <div class="eyebrow">Get started</div>
           <h2>Start your free pilot.</h2>
           <p class="lead">Create your store account and answer a few setup questions: your POS, how your sales reports and invoices come in, and how you want your morning brief. About 5 minutes, free for 60 days, and Qilbo never changes your register.</p>
-          <p style="margin-top:22px"><a class="btn btn-white" href="https://discount-liquor.zshaik2801.workers.dev/start">Create your store account &rarr;</a></p>
+          <p style="margin-top:22px"><a class="btn btn-white" href="https://app.qilbo.com/start">Create your store account &rarr;</a></p>
           <p class="lead" style="margin-top:26px;font-size:15px">Want to see it first? Use the form to book a demo and we'll walk you through it.</p>
           <div class="ob-intent" hidden>
             <div class="seg">
@@ -1499,7 +1505,7 @@ i.ok{transition-delay:.15s;width:22px;height:22px;border-radius:50%;background:v
     if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ScrollTrigger.refresh()});
   }
 
-  // Margin calculator: monthly sales x margin points, compared with $99 a month
+  // Margin calculator: monthly sales x margin points, compared with Plus at $59.99 a month
   (function(){
     var cs=document.getElementById('cSales'), cp=document.getElementById('cPts'); if(!cs) return;
     var f=function(n){return '$'+Math.round(n).toLocaleString('en-US')};
@@ -1509,8 +1515,8 @@ i.ok{transition-delay:.15s;width:22px;height:22px;border-radius:50%;background:v
       document.getElementById('oPts').textContent=pts.toFixed(1);
       document.getElementById('rMo').textContent=f(mo);
       document.getElementById('rYr').textContent=f(mo*12);
-      var x=mo/99;
-      document.getElementById('rX').textContent= x>=2 ? "That's about "+Math.round(x)+" times what Qilbo costs." : (x>=1 ? 'That covers what Qilbo costs.' : 'Less than what Qilbo costs, so this month would be free under our promise.');
+      var x=mo/59.99;
+      document.getElementById('rX').textContent= x>=2 ? "That's about "+Math.round(x)+" times what Qilbo costs." : (x>=1 ? 'That covers what Qilbo Plus costs.' : 'Less than what Qilbo Plus costs, so this month would be free under our promise.');
     }
     cs.addEventListener('input',upd); cp.addEventListener('input',upd); upd();
   })();
@@ -1689,7 +1695,7 @@ i.ok{transition-delay:.15s;width:22px;height:22px;border-radius:50%;background:v
     },{once:true});
   });
 
-  var SIGNUP_API='https://discount-liquor.zshaik2801.workers.dev/api/public/signup';
+  var SIGNUP_API='https://app.qilbo.com/api/public/signup';
   var ob=document.getElementById('obForm'), obErr=document.getElementById('obErr'), obNext=document.getElementById('obNext'), obBack=document.getElementById('obBack');
   var obStep=1, obLast=5;
   function obVal(n){var el=ob.elements[n]; if(!el) return ''; if(el.length!==undefined&&!el.tagName){var c=[].filter.call(el,function(i){return i.checked}); return c.length?c[0].value:''} return (el.value||'').trim()}
