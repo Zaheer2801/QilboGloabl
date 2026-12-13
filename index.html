@@ -1037,7 +1037,11 @@ i.ok{transition-delay:.15s;width:22px;height:22px;border-radius:50%;background:v
             <div class="feat-row"><span class="no">05</span><div><div class="t">Break-pack profit</div><div class="d">Packs opened into singles counted right, extra profit shown.</div></div></div>
             <div class="feat-row"><span class="no">06</span><div><div class="t">Customer requests</div><div class="d">Asked for nightly, remembered at the next order.</div></div></div>
             <div class="feat-row"><span class="no">07</span><div><div class="t">UPCs and barcodes</div><div class="d">UPCs read from invoices, in-store codes made, labels printed.</div></div></div>
-            <div class="feat-row"><span class="no">08</span><div><div class="t">Morning brief</div><div class="d">One short list on Telegram or WhatsApp, ranked by dollars.</div></div></div>
+            <div class="feat-row"><span class="no">08</span><div><div class="t">Missing invoices</div><div class="d">Stock arrived with no invoice? Flagged in 48 hours and kept open until it's fixed.</div></div></div>
+            <div class="feat-row"><span class="no">09</span><div><div class="t">Duplicates and bad totals</div><div class="d">The same invoice can't be counted twice. Lines that don't add up to the total are stopped.</div></div></div>
+            <div class="feat-row"><span class="no">10</span><div><div class="t">Pack splits</div><div class="d">Sold 6-packs you never bought? Qilbo asks if you split a 12 or 18, then fixes the stock.</div></div></div>
+            <div class="feat-row"><span class="no">11</span><div><div class="t">Stock that doesn't add up</div><div class="d">Selling more than you received means a missing invoice, not an empty shelf. Count it, don't reorder it.</div></div></div>
+            <div class="feat-row"><span class="no">12</span><div><div class="t">Morning brief</div><div class="d">One short list on Telegram or WhatsApp, ranked by dollars.</div></div></div>
           </div>
         </div>
         <div class="feat-panel" id="featPanel">
@@ -1048,7 +1052,11 @@ i.ok{transition-delay:.15s;width:22px;height:22px;border-radius:50%;background:v
           <div class="slide"><div class="big">05</div><h3>Break-pack profit</h3><div class="card">Heineken 16oz: 6 four-packs at $9.99 = $59.94. As 24 singles at $2.79 = <b>$66.96</b>.</div></div>
           <div class="slide"><div class="big">06</div><h3>Customer requests</h3><div class="card">"Mango hard seltzer, 12-pack" · asked <b>3 times</b> · 1-case minimum · suggested price <b>$21.99</b></div></div>
           <div class="slide"><div class="big">07</div><h3>UPCs and barcodes</h3><div class="card">New in-store code <b>2 00000 00002 8</b> · Steel Reserve single · 1" × 2" label ready</div></div>
-          <div class="slide"><div class="big">08</div><h3>Morning brief</h3><div class="card">7:45 AM · <b>4 things today</b> · worth about <b>$140</b> this week</div></div>
+          <div class="slide"><div class="big">08</div><h3>Missing invoices</h3><div class="card">Southern Glazer's delivery on Tuesday · <b>no invoice yet</b> · 48 hours · escalated</div></div>
+          <div class="slide"><div class="big">09</div><h3>Duplicates and bad totals</h3><div class="card">Breakthru invoice <b>already entered</b> · skipped. Another one's lines <b>don't match its total</b> · held before costs change</div></div>
+          <div class="slide"><div class="big">10</div><h3>Pack splits</h3><div class="card">Heineken 6-pack sold <b>7</b>, never on an invoice. Split from the <b>12-pack</b>? <b>Yes</b> · <b>No</b></div></div>
+          <div class="slide"><div class="big">11</div><h3>Stock that doesn't add up</h3><div class="card">Crystal Palace 200ml showing <b>−105</b>. Found the missing invoice: <b>288 received</b>. Now <b>183</b> on hand.</div></div>
+          <div class="slide"><div class="big">12</div><h3>Morning brief</h3><div class="card">7:45 AM · <b>4 things today</b> · worth about <b>$140</b> this week</div></div>
         </div>
       </div>
     </div>
@@ -1065,7 +1073,11 @@ i.ok{transition-delay:.15s;width:22px;height:22px;border-radius:50%;background:v
         <article class="catch"><span class="no">05</span><h3>Break-pack profit</h3><p>Selling singles from 4-packs and cases? Qilbo keeps the counts straight, shows the extra profit, and tells you when loose cans stop moving.</p><div class="ex">+$7.02 a case sold as singles</div></article>
         <article class="catch"><span class="no">06</span><h3>Customer requests</h3><p>Each night Qilbo asks what customers wanted that you don't carry, then brings it up when you order from that distributor next.</p><div class="ex">Asked 3 times this week</div></article>
         <article class="catch"><span class="no">07</span><h3>UPCs and barcodes</h3><p>Reads UPCs straight off invoices, creates in-store codes for singles, and prints labels in the size you need.</p><div class="ex">2 00000 00001 1 · Schlitz single</div></article>
-        <article class="catch"><span class="no">08</span><h3>Morning brief</h3><p>One short list on Telegram or WhatsApp before you open, ranked by dollars. Ask follow-up questions in plain words.</p><div class="ex">"What does Svedka 1.75 cost me?"</div></article>
+        <article class="catch"><span class="no">08</span><h3>Missing invoices</h3><p>When stock shows up in sales but no invoice came in, Qilbo flags it within 48 hours and keeps it open until the invoice arrives. Nothing is closed by itself.</p><div class="ex">Delivery Tuesday, no invoice yet</div></article>
+        <article class="catch"><span class="no">09</span><h3>Duplicates and bad totals</h3><p>The same invoice file can't be entered twice. Every line is checked against the invoice total and barcode check digits before your costs change.</p><div class="ex">Already entered 12/09, skipped</div></article>
+        <article class="catch"><span class="no">10</span><h3>Pack splits</h3><p>Sell 6-packs or 4-packs you only buy as 12s, 18s or cases? The morning brief asks if you split them, then moves the stock from the big pack to the small one.</p><div class="ex">Split from the 12-pack? Yes / No</div></article>
+        <article class="catch"><span class="no">11</span><h3>Stock that doesn't add up</h3><p>If you've sold more than you received, Qilbo marks it "check count" and looks for the missing invoice, so it never reorders by mistake.</p><div class="ex">−105 → found invoice → 183 on hand</div></article>
+        <article class="catch"><span class="no">12</span><h3>Morning brief</h3><p>One short list on Telegram or WhatsApp before you open, ranked by dollars. Ask follow-up questions in plain words.</p><div class="ex">"What does Svedka 1.75 cost me?"</div></article>
       </div>
     </div>
   </section>
